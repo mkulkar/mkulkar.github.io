@@ -1,0 +1,43 @@
+:root {
+  --bg: #eef1f7; --ink: #1b2340; --band: #2f46c8; --on-band: #fff; --sun: #f4b740;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #121729; --ink: #e8ecf8; --band: #25358f; color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 1.125rem/1.65 "Source Serif 4", Georgia, serif; }
+.wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+h1, h2, h3, .name, nav, .button { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+.name { font-weight: 800; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+button { font: inherit; font-size: .9rem; color: inherit; background: none; border: 1px solid; border-radius: 99px; padding: .25rem .8rem; cursor: pointer; }
+
+.hero { padding-block: clamp(4rem, 12vw, 8rem); }
+h1 { font-size: clamp(2.8rem, 8vw, 5.8rem); font-weight: 800; line-height: 1; letter-spacing: -.035em; max-width: 13ch; }
+.hero p { max-width: 36ch; font-size: 1.3rem; margin-block: 2rem; }
+.button { display: inline-block; background: var(--sun); color: #1b2340; padding: .8rem 1.5rem; border-radius: 99px; text-decoration: none; }
+
+.band { background: var(--band); color: var(--on-band); padding-block: 4rem; }
+h2 { font-size: 2rem; line-height: 1.2; }
+article { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 1.5rem; align-items: baseline; padding-block: 2rem; border-bottom: 1px solid #ffffff55; }
+article h3 { font-size: 1.8rem; line-height: 1.2; }
+article h3 a { text-decoration: none; }
+article h3 a:hover { color: var(--sun); }
+article span { font-size: .95rem; }
+
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; padding-block: 4rem; }
+.split p { max-width: 50ch; }
+footer { padding-block: 2rem; font-size: .95rem; }
+
+@media (max-width: 44rem) {
+  article, .split { grid-template-columns: 1fr; gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

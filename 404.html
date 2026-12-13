@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #2f46c8; color: #fff; padding: 15vh 1.5rem; text-align: center; }
+  a { color: #f4b740; }
+</style>
+<h1>Page not found</h1>
+<p>Check the address for typos, or go to the <a id="home" href="/">home page</a>.</p>
+<script>
+  // Project sites live under /repo-name/, so point the link there
+  const first = location.pathname.split("/")[1];
+  if (location.hostname.endsWith("github.io") && first && !first.includes("."))
+    document.getElementById("home").href = "/" + first + "/";
+</script>
+</html>
